@@ -1,0 +1,28 @@
+{
+  "accuracy": 0.9979,
+  "precision": 0.9959,
+  "recall": 1.0,
+  "f1": 0.9979,
+  "n_train": 1920,
+  "n_test": 480,
+  "feature_importance": {
+    "suspicious_word_count": 0.2865,
+    "has_https": 0.181,
+    "num_hyphens": 0.0856,
+    "num_dots": 0.0543,
+    "path_length": 0.0542,
+    "hyphen_ratio": 0.053,
+    "num_subdomains": 0.0522,
+    "brand_edit_distance": 0.0501,
+    "is_exact_trusted": 0.0382,
+    "digit_ratio": 0.0322,
+    "num_digits": 0.0299,
+    "domain_length": 0.0226,
+    "domain_entropy": 0.0204,
+    "has_ip": 0.0167,
+    "url_length": 0.0163,
+    "has_shortener": 0.0068,
+    "has_at_symbol": 0.0,
+    "double_slash_redirect": 0.0
+  }
+}

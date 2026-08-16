@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PhishGuard AI — Domain Impersonation Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="scan-lines"></div>
+
+<header class="nav">
+  <div class="nav-brand">
+    <span class="nav-mark">◈</span>
+    <span class="nav-word">PhishGuard<span class="accent-chain">AI</span></span>
+  </div>
+  <div class="nav-status" id="chainStatus">
+    <span class="dot dot-pending"></span>
+    <span id="chainStatusText">checking registry integrity…</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <p class="eyebrow">SIH1454 · AI/ML PHISHING DOMAIN DETECTION + BLOCKCHAIN THREAT REGISTRY</p>
+    <h1>Does this domain <em>imitate</em> a real one?</h1>
+    <p class="hero-sub">Paste any URL. The model scores it, then shows you — character by character — exactly how far it drifts from the legitimate brand it's mimicking.</p>
+
+    <form id="scanForm" class="scan-form" autocomplete="off">
+      <input type="text" id="urlInput" placeholder="e.g. http://paypa1-secure.com/verify/login" spellcheck="false" />
+      <button type="submit" id="scanBtn">Scan URL</button>
+    </form>
+    <p class="hero-hint">Try: <button class="chip-btn" data-fill="https://www.irctc.co.in/">a real site</button> <button class="chip-btn" data-fill="http://sbi-verify-online.info/otp/session=8391">a typosquat</button> <button class="chip-btn" data-fill="http://192.168.45.2/account/update">a raw IP</button></p>
+
+    <div id="resultPanel" class="result-panel hidden"></div>
+  </section>
+
+  <section class="stats-strip" id="statsStrip">
+    <div class="stat-card"><span class="stat-num" id="statTotal">0</span><span class="stat-label">URLs scanned</span></div>
+    <div class="stat-card danger"><span class="stat-num" id="statPhish">0</span><span class="stat-label">Phishing blocked</span></div>
+    <div class="stat-card warn"><span class="stat-num" id="statSuspicious">0</span><span class="stat-label">Flagged suspicious</span></div>
+    <div class="stat-card chain"><span class="stat-num" id="statRegistry">0</span><span class="stat-label">Domains in registry</span></div>
+  </section>
+
+  <section class="split">
+    <div class="panel registry-panel">
+      <div class="panel-head">
+        <h2>Blockchain Threat Registry</h2>
+        <div class="panel-actions">
+          <button id="verifyBtn" class="btn-ghost">Verify chain</button>
+          <button id="tamperBtn" class="btn-ghost danger-ghost">Simulate tamper attack</button>
+        </div>
+      </div>
+      <p class="panel-sub">Every confirmed-phishing domain is written as a hash-linked block. Editing any past block breaks every hash after it — that's what makes the registry tamper-evident across CERT-In, banks, and telecom operators sharing one list.</p>
+      <div id="chainViz" class="chain-viz"></div>
+
+      <form id="reportForm" class="report-form">
+        <input type="text" id="reportDomain" placeholder="domain to report, e.g. fake-bank-login.tk" />
+        <select id="reportVerdict">
+          <option value="phishing">Phishing</option>
+          <option value="legitimate">Legitimate</option>
+        </select>
+        <button type="submit">Submit to registry</button>
+      </form>
+    </div>
+
+    <div class="panel activity-panel">
+      <div class="panel-head">
+        <h2>Recent Scan Activity</h2>
+      </div>
+      <div id="activityFeed" class="activity-feed"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Built for Smart India Hackathon — SIH1454 · Prototype for demonstration purposes; brand list &amp; ML model are illustrative, not production threat intel.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
